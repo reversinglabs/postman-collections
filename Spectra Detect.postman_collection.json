@@ -1,0 +1,1562 @@
+{
+	"info": {
+		"_postman_id": "8974ecb0-efe4-48fc-8d69-1a46c2ee8b35",
+		"name": "Spectra Detect",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Manager",
+			"item": [
+				{
+					"name": "Initial Configuration",
+					"item": [
+						{
+							"name": "Obtain Admin Token",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "username",
+											"value": "{{detect_manager_username}}",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "{{detect_manager_password}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api-token-auth/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api-token-auth",
+										""
+									]
+								},
+								"description": "Endpoint that returns authentication token by specifying user’s login credentials in request’s body"
+							},
+							"response": []
+						},
+						{
+							"name": "Upload Certificate",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "flowChunkNumber",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "flowCurrentChunkSize",
+											"value": "892",
+											"type": "text"
+										},
+										{
+											"key": "flowFilename",
+											"type": "file",
+											"src": []
+										},
+										{
+											"key": "flowIdentifier",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "flowTotalSize",
+											"value": "892",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/system/upload/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"system",
+										"upload",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Configure Application URL",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "base_url",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "allowed_hosts",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "certificate_path",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "certificate_key_path",
+											"value": "",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/config/network/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config",
+										"network",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Configure SNMP",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "enable",
+											"value": "true",
+											"type": "text"
+										},
+										{
+											"key": "community",
+											"value": "",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/config/snmp/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config",
+										"snmp",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Configure Spectra Intelligence",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "enable",
+											"value": "true",
+											"type": "text"
+										},
+										{
+											"key": "user",
+											"value": "{{intelligence_username}}",
+											"type": "text"
+										},
+										{
+											"key": "token",
+											"value": "{{intelligence_password}}",
+											"type": "text"
+										},
+										{
+											"key": "proxy_enabled",
+											"value": "false",
+											"type": "text"
+										},
+										{
+											"key": "proxy_host",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "proxy_port",
+											"value": "0",
+											"type": "text"
+										},
+										{
+											"key": "proxy_user",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "proxy_password",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "timeout",
+											"value": "60",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/config/Spectra Intelligence/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config",
+										"Spectra Intelligence",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Generate Machine ID",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token exampletoken"
+									}
+								],
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/license/machine-id/generate/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"license",
+										"machine-id",
+										"generate",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload License File",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token exampletoken"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/license/v1/upload",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"license",
+										"v1",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Configuration Groups",
+					"item": [
+						{
+							"name": "Create Configuration Group",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "",
+											"description": "Name of the group to create",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/config-group/create/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config-group",
+										"create",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Save Configuration Group and Add Workers",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cloud__enabled\": true,\n    \"cloud__url\": \"\",\n    \"cloud__user\": \"\",\n    \"cloud__token\": \"\",\n    \"cloud__timeout\": 60,\n    \"cloud__proxy_enabled\": false,\n    \"cloud__proxy_host\": \"\",\n    \"cloud__proxy_port\": null,\n    \"cloud__proxy_user\": \"\",\n    \"cloud__proxy_password\": \"\",\n    \"cloud__max_fetch_file_size\": 500,\n    \"appliances\": [\n        \"\",\n        \"\"\n    ]\n}"
+								},
+								"url": {
+									"raw": "https://{server}/api/v1/config-group/save/:GroupName/",
+									"protocol": "https",
+									"host": [
+										"{server}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config-group",
+										"save",
+										":GroupName",
+										""
+									],
+									"variable": [
+										{
+											"key": "GroupName",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Worker to Configuration Group",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"appliances\": [\n        \"\",\n        \"\"\n    ]\n}"
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/config-group/save/:GroupName/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config-group",
+										"save",
+										":GroupName",
+										""
+									],
+									"variable": [
+										{
+											"key": "GroupName",
+											"value": "",
+											"description": "Name of the group to add the worker to"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Save Configuration Group",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"content\": {\n        \"cloud__enabled\": true,\n        \"cloud__url\": \"\",\n        \"cloud__user\": \"\",\n        \"cloud__token\": \"\",\n        \"cloud__timeout\": 60,\n        \"cloud__proxy_enabled\": false,\n        \"cloud__proxy_host\": \"\",\n        \"cloud__proxy_port\": null,\n        \"cloud__proxy_user\": \"\",\n        \"cloud__proxy_password\": \"\",\n        \"cloud__max_fetch_file_size\": 500\n    }\n}"
+								},
+								"url": {
+									"raw": "https://{server}/api/v1/config-group/save/:GroupName",
+									"protocol": "https",
+									"host": [
+										"{server}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config-group",
+										"save",
+										":GroupName"
+									],
+									"variable": [
+										{
+											"key": "GroupName",
+											"value": "",
+											"description": "Name of the Configuration Group to save"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Apply Configuration Group",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "applyconfiguration",
+											"value": "",
+											"description": "Name of the Configuration Group to apply to the appliances that are in the group",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/config-group/update/:GroupName/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config-group",
+										"update",
+										":GroupName",
+										""
+									],
+									"variable": [
+										{
+											"key": "GroupName",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Hub Groups",
+					"item": [
+						{
+							"name": "Create a Hub Group",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"\",\n    \"appliances\": [\n        \"\"\n    ],\n    \"primary_host\": \"\",\n    \"primary_router_id\": \"id1\",\n    \"primary_priority\": 255\n}"
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/tiscale-hub-group/create/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"tiscale-hub-group",
+										"create",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update a Hub Group Configuration",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"appliances\": [\n        \"\"\n    ],\n    \"primary_host\": \"\",\n    \"primary_router_id\": \"id1\",\n    \"primary_priority\": 20\n}"
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/tiscale-hub-group/update/:HubGroupName/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"tiscale-hub-group",
+										"update",
+										":HubGroupName",
+										""
+									],
+									"variable": [
+										{
+											"key": "HubGroupName",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Appliances to Hub Group and Save Configuration",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"content\": {\n        \"cloud__enabled\": true,\n        \"cloud__url\": \"\",\n        \"cloud__user\": \"\",\n        \"cloud__token\": \"\",\n        \"cloud__timeout\": 60,\n        \"cloud__proxy_enabled\": false,\n        \"cloud__proxy_host\": \"\",\n        \"cloud__proxy_port\": null,\n        \"cloud__proxy_user\": \"\",\n        \"cloud__proxy_password\": \"\",\n        \"cloud__max_fetch_file_size\": 500\n    },\n    \"appliances\": [\n        \"\"\n    ]\n}"
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/tiscale-hub-group/save/:HubGroupName/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"tiscale-hub-group",
+										"save",
+										":HubGroupName",
+										""
+									],
+									"variable": [
+										{
+											"key": "HubGroupName",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Apply Configuration to an Appliance",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"applyconfiguration\": [\n        \"\"\n    ]\n}"
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/config-group/update/:HubGroupName/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"config-group",
+										"update",
+										":HubGroupName",
+										""
+									],
+									"variable": [
+										{
+											"key": "HubGroupName",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Appliance Management",
+					"item": [
+						{
+							"name": "List Connected Appliances",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									}
+								],
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/configuration/appliances/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"configuration",
+										"appliances",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create New Appliance",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "type",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "url",
+											"value": "",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/appliances/create/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"appliances",
+										"create",
+										""
+									]
+								},
+								"description": "Endpoint that creates new appliance by specifying appliance’s data in request’s body"
+							},
+							"response": []
+						},
+						{
+							"name": "Get List of Available detect_manager Upgrades",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/update-system/available-update/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"update-system",
+										"available-update",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upgrade detect_manager to Latest Available Version",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/update/latest/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"update",
+										"latest",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get List of Available Spectra Detect Appliance Upgrades",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/package-management/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"package-management",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Download a Spectra Detect Appliance Upgrade",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <access_token>"
+									}
+								],
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/v1/package-management/:ApplianceType/:UpgradeVersion/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"package-management",
+										":ApplianceType",
+										":UpgradeVersion",
+										""
+									],
+									"variable": [
+										{
+											"key": "ApplianceType",
+											"value": "",
+											"description": "Must be tiscale-worker or tiscale-hub"
+										},
+										{
+											"key": "UpgradeVersion",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Start and Upgrade on a Spectra Detect Appliance",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"appliance_name\": \"\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/upgrade/start/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"upgrade",
+										"start",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Check Upgrade Status of an Appliance",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token <token>"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"appliance_name\": \"\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/upgrade/status/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"upgrade",
+										"status",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete existing appliance",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{detect_manager_base_url}}/api/appliances/delete/:appliance_id:int/",
+									"host": [
+										"{{detect_manager_base_url}}"
+									],
+									"path": [
+										"api",
+										"appliances",
+										"delete",
+										":appliance_id:int",
+										""
+									],
+									"variable": [
+										{
+											"key": "appliance_id:int",
+											"value": null
+										}
+									]
+								},
+								"description": "Endpoint that deletes the existing appliance by specifying appliance’s ID in URL path"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Hub",
+			"item": [
+				{
+					"name": "Processing APIs",
+					"item": [
+						{
+							"name": "Upload a file for processing",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token exampletoken"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": []
+										},
+										{
+											"key": "user_data",
+											"value": "{\"callback\" : {\"view\":\"flat\",\"report_type\" :\"large\",\"url\":\"https://example.com:8080\"}}",
+											"description": "Optional: Additional JSON-encoded payload can be supplied in a request in the user_data field. Portions of that data will be used in parts of the processing pipeline. The contents of user_data are not returned in the analysis report, except the network object in reports sent to Splunk (if configured). Supported objects are network, callback",
+											"type": "text"
+										},
+										{
+											"key": "custom_data",
+											"value": "{\"file_source\" :{\"uploader\":\"malware_analyst\",\"origin\" : \"china\"}}'",
+											"description": "Optional: Accepts any user-defined data as a JSON-encoded payload. This data is included in all file analysis reports (Worker API, Callback, AWS S3 and Splunk, if enabled) in its original, unchanged form. The custom_data field will not be returned in the Worker - Get information about a processing task endpoint response if the file has not been processed yet.",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_hub}}/api/tiscale/v1/upload",
+									"host": [
+										"{{detect_hub}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Worker",
+			"item": [
+				{
+					"name": "Configuration APIs",
+					"item": [
+						{
+							"name": "Get License information",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/license/v1/",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"license",
+										"v1",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get License Status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/license/v1/status/",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"license",
+										"v1",
+										"status",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Generate Machine ID",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/license/v1/machine-id/generate",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"license",
+										"v1",
+										"machine-id",
+										"generate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload License File",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_worker}}/api/license/v1/upload",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"license",
+										"v1",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Service APIs",
+					"item": [
+						{
+							"name": "Get the current system information",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/srv/tiscale/v1/sysinfo",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"srv",
+										"tiscale",
+										"v1",
+										"sysinfo"
+									]
+								},
+								"description": "Returns current system information, indicating the status of processing-related components on the Worker instance."
+							},
+							"response": []
+						},
+						{
+							"name": "Get current operating mode status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/srv/tiscale/v1/mode",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"srv",
+										"tiscale",
+										"v1",
+										"mode"
+									]
+								},
+								"description": "Returns whether the Worker is currently paused or not. Setting the `paused` flag to `true` will cause the TitaniumScale Worker instance to decline all new file submissions until the flag is unset.\n\nThe flag can be used to put a Worker into maintenance mode or to remove it from a pool of Workers."
+							},
+							"response": []
+						},
+						{
+							"name": "Change operating mode status",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "paused",
+											"value": "",
+											"description": "true/false",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_worker}}/srv/tiscale/v1/mode",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"srv",
+										"tiscale",
+										"v1",
+										"mode"
+									]
+								},
+								"description": "The operating mode of the Worker instance can be changed by sending a PUT request to the same Service API endpoint.\n\nThe value of the `Content-Type` HTTP header field must be set to `application/json`.\n\nThe data supplied in the request must be a JSON object with one or more fields."
+							},
+							"response": []
+						},
+						{
+							"name": "Get file processing availability",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/srv/tiscale/v1/available",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"srv",
+										"tiscale",
+										"v1",
+										"available"
+									]
+								},
+								"description": "Checks whether the Worker instance is available for processing new files. If it is available, the status code `200 OK` is returned.\n\nIf the instance is not available, and the response indicates that it is paused, users can send a request to the [Control the TitaniumScale Worker operating mode](https://support.reversinglabs.com/hc/en-us/articles/4404677493645-TitaniumScale-Service-API#opmode) endpoint to change the Worker operating mode."
+							},
+							"response": []
+						},
+						{
+							"name": "Get file processing statistics",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/srv/tiscale/v1/stats",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"srv",
+										"tiscale",
+										"v1",
+										"stats"
+									]
+								},
+								"description": "Returns the file processing statistics for the Worker instance."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Processing APIs",
+					"item": [
+						{
+							"name": "Upload a file for processing",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Token exampletoken"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": []
+										},
+										{
+											"key": "user_data",
+											"value": "{\"callback\" : {\"view\":\"flat\",\"report_type\" :\"large\",\"url\":\"https://example.com:8080\"}}",
+											"description": "Optional: Additional JSON-encoded payload can be supplied in a request in the user_data field. Portions of that data will be used in parts of the processing pipeline. The contents of user_data are not returned in the analysis report, except the network object in reports sent to Splunk (if configured). Supported objects are network, callback",
+											"type": "text"
+										},
+										{
+											"key": "custom_data",
+											"value": "{\"file_source\" :{\"uploader\":\"malware_analyst\",\"origin\" : \"china\"}}'",
+											"description": "Optional: Accepts any user-defined data as a JSON-encoded payload. This data is included in all file analysis reports (Worker API, Callback, AWS S3 and Splunk, if enabled) in its original, unchanged form. The custom_data field will not be returned in the Worker - Get information about a processing task endpoint response if the file has not been processed yet.",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/upload",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "List processing tasks",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/task?age=&token=",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"task"
+									],
+									"query": [
+										{
+											"key": "age",
+											"value": "",
+											"description": "Specify the number of seconds to filter processing tasks by age. When provided in the request, the API returns only those processing tasks that are older than the specified number of seconds. Task age is the difference between the current system time and the time when the file processing task was created."
+										},
+										{
+											"key": "token",
+											"value": "",
+											"description": "Specify a custom string to filter processing tasks, if there are any files that were uploaded with that custom string in the X-TiScale-Token header."
+										}
+									]
+								},
+								"description": "Lists processing tasks generated by file submission requests.\n\nWhen a file is submitted for analysis to TitaniumScale Worker, a file processing task is created and queued on the TitaniumScale Worker server.\n\nAll processed files are deleted immediately after processing. If a file is queued but not processed within the time frame configured using the `conf_cleanup task_unprocessed_limit` command, the processing task will be canceled (and the file deleted) but the record of the unsuccessful task will still be present in the database for 24 hours.\n\nAll file processing results are retained until deleted by the user, or when the time configured using the `conf_cleanup task_age_limit` expires (whichever comes first).\n\nThis endpoint returns a list of processing tasks that have not yet expired; that is, tasks for which it is still possible to retrieve the analysis report. Every processing task is assigned a unique ID, returned in the `task_id` response field. This ID can be used in requests to other Worker API endpoints.\n\nNote\n\nPreviously, the ID counter for processing tasks on TitaniumScale Worker would reset when all tasks expired, and start counting task IDs from 1 again when new files were uploaded. Starting with Worker 1.10, task IDs will increment continuously, and will not reset even if all tasks expire. In other words, if the last task ID is 30 and all tasks have expired, the next ID will be 31 instead of 1 as before.\n\nIf the optional `age` parameter is supplied in the request, only tasks older than the specified number of seconds are returned in the response. Task age is calculated as being the difference between the current system timestamp and the timestamp of the task submission. Timestamps are specified in the Unix time format, as the number of seconds since 1970-01-01 00:00:00.\n\nWhen submitting files for analysis, users can add an optional `X-TiScale-Token` header with a custom string to the file upload request. That custom string can be provided as the value for the optional `token` parameter in the request to this endpoint. The response will list only the tasks for files submitted with the specified custom string. **These parameters should not be confused with the mandatory authorization token that must be provided in the header of every request.**"
+							},
+							"response": []
+						},
+						{
+							"name": "Get information about a processing task",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/task/?task_id=&full=&view=&v13=",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"task",
+										""
+									],
+									"query": [
+										{
+											"key": "task_id",
+											"value": "",
+											"description": "Unique identification number assigned to each file processing task on the Worker instance."
+										},
+										{
+											"key": "full",
+											"value": "",
+											"description": "Specifies whether the full (value 1; equals true) or summary (value 0; equals false) report should be returned. If this parameter is not provided in the request, and the view parameter is, the built-in summary transformation will be applied to the analysis report view. To avoid this transformation, the full parameter should be set to true if the view parameter is set to extended."
+										},
+										{
+											"key": "view",
+											"value": "",
+											"description": "Specifies whether a custom Report View should be applied to the file analysis report and returned in the response. To retrieve the extended report in the response instead of sending it to the Callback server, provide the view parameter with the extended value. Note that only one view can be retrieved per each request. However, users can make as many requests as they wish, each retrieving a different view. Read more about custom report views."
+										},
+										{
+											"key": "v13",
+											"value": "",
+											"description": "Specifies whether the report should be returned in the format used on TitaniumScale Worker 1.3 (value 1, equals true) or in an improved format (value 0, equals false). Reports in version 1.3 represented enumerated values in their internal numeric value instead of as descriptive string values. For example, metadata for application library types was returned as numerical values 0 through 13 in version 1.3 instead of labels “ad”, “social”, “graphical” in the current version. This parameter should be used only for backward compatibility purposes because it does not take advantage of caching, which may slow down the API requests."
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete a processing task",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/task/?task_id",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"task",
+										""
+									],
+									"query": [
+										{
+											"key": "task_id",
+											"value": null,
+											"description": "Unique identification number assigned to each file processing task on the Worker instance. The unique ID value for every processing task is returned in the response when the file is submitted for analysis, as the last part of the task_url. For example, in \"task_url\": \"https://tiscale-worker01:8080/api/tiscale/v1/task/23\", the task_id value is 23. The task ID can also be obtained from the List processing tasks endpoint."
+										}
+									]
+								},
+								"description": "Deletes a processing task record from the system. All file processing results are automatically removed from the system 30 minutes after processing is completed. However, users can manually delete task records from the system at any time. When a task record is deleted, it is no longer listed in the response of the [List processing tasks](https://support.reversinglabs.com/hc/en-us/articles/4404691604749-TitaniumScale-API#listapi) endpoint.\n\nThe `task_id` parameter is required in the request, as it specifies which task record should be deleted.\n\nTo bulk-delete task records, use the [Delete multiple processing tasks](https://support.reversinglabs.com/hc/en-us/articles/4404691604749-TitaniumScale-API#bulk-delete) endpoint.\n\nNote\n\nPreviously, the ID counter for processing tasks on TitaniumScale Worker would reset when all tasks expired, and start counting task IDs from 1 again when new files were uploaded. Starting with Worker 1.10, task IDs will increment continuously, and will not reset even if all tasks expire. In other words, if the last task ID is 30 and all tasks have expired, the next ID will be 31 instead of 1 as before."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete multiple processing tasks",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/task?age=",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"task"
+									],
+									"query": [
+										{
+											"key": "age",
+											"value": "",
+											"description": "Specify the number of seconds to delete processing tasks based on their age. Task age is the difference between the current system time and the time when the file processing task was created. The value must be specified in seconds."
+										}
+									]
+								},
+								"description": "Deletes task records from the system based on the time when they were submitted.\n\nAll file processing results are automatically removed from the system 30 minutes after processing is completed. However, users can manually delete task records from the system at any time. When task records are deleted, they are no longer listed in the response of the [List processing tasks](https://support.reversinglabs.com/hc/en-us/articles/4404691604749-TitaniumScale-API#listapi) endpoint.\n\nThe `age` parameter is required, and it sets the limit for task age, expressed in seconds. Task age is calculated as being the difference between the current system timestamp and the timestamp of the task submission. Timestamps are specified in the Unix time format, as the number of seconds since 1970-01-01 00:00:00.\n\nAll task records older than the number of seconds specified in the request will be deleted.\n\nTo delete all tasks, set the `age` parameter to zero."
+							},
+							"response": []
+						},
+						{
+							"name": "Get the identifier for YARA rules currently on Worker",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/yara",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"yara"
+									]
+								},
+								"description": "Retrieves an identifier for the current set of YARA rules on the TitaniumScale Worker instance.\n\nIf there are any changes to the set of YARA rules, the identifier will change. Therefore, this endpoint can be used to monitor changes to YARA rules by comparing the responses retrieved over multiple time intervals.\n\nRead more about [managing YARA rulesets on TitaniumScale Worker](https://support.reversinglabs.com/hc/en-us/articles/4404691606797-YARA-Hunting#yara)."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Quota APIs",
+					"item": [
+						{
+							"name": "Get Spectra Intelligence quota for the worker's user",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/quota",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"quota"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Spectra Intelligence quota for the worker's company",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{detect_worker}}/api/tiscale/v1/quota/company",
+									"host": [
+										"{{detect_worker}}"
+									],
+									"path": [
+										"api",
+										"tiscale",
+										"v1",
+										"quota",
+										"company"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

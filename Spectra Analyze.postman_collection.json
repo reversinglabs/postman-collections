@@ -1,0 +1,2546 @@
+{
+	"info": {
+		"_postman_id": "dbc3aaa3-8232-4f52-83d8-cee4d70e085a",
+		"name": "Spectra Analyze",
+		"description": "For the public API docs, please visit the link below.\n\n[https://docs.reversinglabs.com/SpectraAnalyze/9.2.2/API%20Documentation/](https://docs.reversinglabs.com/SpectraAnalyze/9.2.2/API%20Documentation/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Submit",
+			"item": [
+				{
+					"name": "File Submission Status by Hash",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hash_values\":[\"{{example_hash}}\", \"{{example_hash_2}}\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/status/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"status",
+								""
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": null,
+									"description": "Allows filtering of hashes by their status: processed or not_found",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Provides information on the processing status of requested samples in the Spectra Analyze system. All hash values in the request must be of the same type (SHA1, SHA256, SHA512, or MD5).\n\nThe response returns “not_found” status for sample hashes that don’t exist on the current Spectra Analyze instance, and “processed” for samples already on the current Spectra Analyze instance.\n\nOptionally, the results can be filtered by “processed” or “not_found” status by providing the “status” parameter in the request. If status=not_found in the request, the response will include only the values for samples with the “not found” status on the appliance."
+					},
+					"response": []
+				},
+				{
+					"name": "File Upload",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"description": "File for uploading.",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "filename",
+									"value": "",
+									"description": "Optional custom filename.",
+									"type": "default"
+								},
+								{
+									"key": "analysis",
+									"value": "{\n  \"local_only\": boolean\n  \"rl_dynamic_analysis\": {\n    \"platform\": Platforms,\n    \"geolocation\": Geolocations,\n    \"locale\": Locales\n    \"sample_name\": string\n    \"internet_simulation\": boolean\n    \"timeout\": integer\n  },\n  \"rl_auxiliary_analysis\": boolean,\n  \"cloud\": boolean,\n  \"cape\": boolean,\n  \"cisco_secure_malware_analytics\": {\n    \"profile\": string\n  },\n  \"cuckoo\": boolean,\n  \"fireeye\": {\n    \"profile\": string\n  },\n  \"joe\": {\n    \"profile\": string\n  },\n  \"vmray_tcbase\": boolean\n}",
+									"description": "Optional analysis configuration for the upload. Remove example value if not used.",
+									"type": "default"
+								},
+								{
+									"key": "metadata",
+									"value": "{\n    \"source_address\": \"string\"\n    \"file_dir\": \"string\",\n    \"file_origin_link\": \"string\",\n    \"hostname\": \"string\",\n    \"filter_name\": \"string\",\n    \"source_tag\": \"string\",\n    \"additional_data\": \"{\"key\": \"value\"}\"\n}",
+									"description": "Optional uploaded file metadata. Remove example value if not used.",
+									"type": "default"
+								},
+								{
+									"key": "tags",
+									"value": "",
+									"description": "Optional custom tags.",
+									"type": "default"
+								},
+								{
+									"key": "comment",
+									"value": "",
+									"description": "Optional comment.",
+									"type": "default"
+								},
+								{
+									"key": "archive_password",
+									"value": "",
+									"description": "When submitting a password-protected archive, this parameter can be used to provide the password required to unpack it.",
+									"type": "default"
+								}
+							],
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/submit/file/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"submit",
+								"file",
+								""
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": null,
+									"description": "Allows filtering of hashes by their status: processed or not_found",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Provides information on the processing status of requested samples in the Spectra Analyze system. All hash values in the request must be of the same type (SHA1, SHA256, SHA512, or MD5).\n\nThe response returns “not_found” status for sample hashes that don’t exist on the current Spectra Analyze instance, and “processed” for samples already on the current Spectra Analyze instance.\n\nOptionally, the results can be filtered by “processed” or “not_found” status by providing the “status” parameter in the request. If status=not_found in the request, the response will include only the values for samples with the “not found” status on the appliance."
+					},
+					"response": []
+				},
+				{
+					"name": "URL Upload",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "url",
+									"value": "",
+									"description": "Required URL string.",
+									"type": "default"
+								},
+								{
+									"key": "analysis",
+									"value": "{\n  \"local_only\": boolean\n  \"rl_dynamic_analysis\": {\n    \"platform\": Platforms,\n    \"geolocation\": Geolocations,\n    \"locale\": Locales\n    \"sample_name\": string\n    \"internet_simulation\": boolean\n    \"timeout\": integer\n  },\n  \"rl_auxiliary_analysis\": boolean,\n  \"cloud\": boolean,\n  \"cape\": boolean,\n  \"cisco_secure_malware_analytics\": {\n    \"profile\": string\n  },\n  \"cuckoo\": boolean,\n  \"fireeye\": {\n    \"profile\": string\n  },\n  \"joe\": {\n    \"profile\": string\n  },\n  \"vmray_tcbase\": boolean\n}",
+									"description": "Optional analysis configuration for the upload. Remove example value if not used.",
+									"type": "default"
+								},
+								{
+									"key": "crawler",
+									"value": "cloud",
+									"description": "Defines the crawler that will be used to crawl the submitted URL. Options: local, cloud",
+									"type": "default"
+								}
+							],
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/submit/url/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"submit",
+								"url",
+								""
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": null,
+									"description": "Allows filtering of hashes by their status: processed or not_found",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Provides information on the processing status of requested samples in the Spectra Analyze system. All hash values in the request must be of the same type (SHA1, SHA256, SHA512, or MD5).\n\nThe response returns “not_found” status for sample hashes that don’t exist on the current Spectra Analyze instance, and “processed” for samples already on the current Spectra Analyze instance.\n\nOptionally, the results can be filtered by “processed” or “not_found” status by providing the “status” parameter in the request. If status=not_found in the request, the response will include only the values for samples with the “not found” status on the appliance."
+					},
+					"response": []
+				},
+				{
+					"name": "URL Submission Status by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/uploads/v2/url-samples/:id",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"uploads",
+								"v2",
+								"url-samples",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{url_submission_id}}",
+									"description": "Identification number of the submission processing task on the appliance. This number is automatically generated and returned in the response of the Submissions API."
+								}
+							]
+						},
+						"description": "Check the processing status of a submitted URL. The `ID` path parameter is required and must correspond to the id value in the response from the Submissions API."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Classification",
+			"item": [
+				{
+					"name": "Retrieve Classification Status for a Sample",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v3/:hash_value/classification/?localonly=0&av_scanners=1",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v3",
+								":hash_value",
+								"classification",
+								""
+							],
+							"query": [
+								{
+									"key": "localonly",
+									"value": "0",
+									"description": "Defines the source of the classification data to be returned. Supported values: 0, 1. If it is set to 1, automatic requests to Spectra Intelligence are disabled, and av_scanners=1 cannot be used in the same request.\n\nIf the parameter is omitted from the request, or submitted with the value of 0 (default), the API returns classification status for samples on the Analyze appliance. If the requested samples are not found on the appliance, it automatically sends a request to Spectra Intelligence.\n\nIf the parameter is submitted with the value of 1, the API returns classification status only for samples on the appliance and does not send requests to Spectra Intelligence."
+								},
+								{
+									"key": "av_scanners",
+									"value": "1"
+								}
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}"
+								}
+							]
+						},
+						"description": "Get classification results for a sample. The sample must be present on the appliance.\n\nBy default, if the requested sample is not found on the appliance, or if classification for the sample is “UNKNOWN”, the API automatically sends a request to Spectra Intelligence for any classification information and return it in the response. The prerequisite for this functionality is a properly configured Spectra Intelligence account on the appliance.\n\nTo disable automatic Spectra Intelligence querying, the optional parameter `localonly` can be used in the request. When set to `localonly=1`, it specifies that only local classification data should be returned for the sample, without falling back to querying Spectra Intelligence.\n\nQueries from the appliance to Spectra Intelligence are limited to 10 000 requests per day. If the user makes 10 000 requests to Spectra Intelligence via this endpoint (by querying Spectra Intelligence for hashes that don’t exist on the appliance), the endpoint will respond with a 429 HTTP status code until the start of the next calendar day (00:01 UTC)."
+					},
+					"response": []
+				},
+				{
+					"name": "Set a Local Sample Classification",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "classification",
+									"value": "suspicious",
+									"description": "Classification mustbe one of these values: goodware, suspicious, malicious",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "risk_score",
+									"value": "6",
+									"description": "If specified, it must be within range for the specified classification. If not specified, a default value is used:\n\nGoodware: 0\nSuspicious: 6\nMalicious: 10",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_platform",
+									"value": "Win32",
+									"description": "If specified, it must be on the supported list (platforms and subplatforms). If not specified, the default value is Win32.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_type",
+									"value": "Malware",
+									"description": "If specified, it must be on the supported list (malware types). If not specified, the default value is Malware.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_name",
+									"value": "Generic",
+									"description": "If specified, must be an alphanumeric string not longer than 32 characters. If not specified, the default value is Generic.",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/setclassification/local/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								"setclassification",
+								"local",
+								""
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "The sample hash for which the classification is being set or removed. If local, the sample must be present on the appliance. Supported hash types are SHA1, SHA256, SHA512, MD5."
+								}
+							]
+						},
+						"description": "This API allows the user to set the classification of a sample locally on the Spectra Analyze."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a Local Sample Classification",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "classification",
+									"value": "suspicious",
+									"description": "Classification mustbe one of these values: goodware, suspicious, malicious",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "risk_score",
+									"value": "6",
+									"description": "If specified, it must be within range for the specified classification. If not specified, a default value is used:\n\nGoodware: 0\nSuspicious: 6\nMalicious: 10",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_platform",
+									"value": "Win32",
+									"description": "If specified, it must be on the supported list (platforms and subplatforms). If not specified, the default value is Win32.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_type",
+									"value": "Malware",
+									"description": "If specified, it must be on the supported list (malware types). If not specified, the default value is Malware.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_name",
+									"value": "Generic",
+									"description": "If specified, must be an alphanumeric string not longer than 32 characters. If not specified, the default value is Generic.",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/setclassification/local/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								"setclassification",
+								"local",
+								""
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "The sample hash for which the classification is being set or removed. If local, the sample must be present on the appliance. Supported hash types are SHA1, SHA256, SHA512, MD5."
+								}
+							]
+						},
+						"description": "This API allows the user to delete the user classification of a sample locally on the Spectra Analyze."
+					},
+					"response": []
+				},
+				{
+					"name": "Set a Cloud Sample Classification",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "classification",
+									"value": "suspicious",
+									"description": "Classification mustbe one of these values: goodware, suspicious, malicious",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "risk_score",
+									"value": "6",
+									"description": "If specified, it must be within range for the specified classification. If not specified, a default value is used:\n\nGoodware: 0\nSuspicious: 6\nMalicious: 10",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_platform",
+									"value": "Win32",
+									"description": "If specified, it must be on the supported list (platforms and subplatforms). If not specified, the default value is Win32.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_type",
+									"value": "Malware",
+									"description": "If specified, it must be on the supported list (malware types). If not specified, the default value is Malware.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_name",
+									"value": "Generic",
+									"description": "If specified, must be an alphanumeric string not longer than 32 characters. If not specified, the default value is Generic.",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/setclassification/ticloud/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								"setclassification",
+								"ticloud",
+								""
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "The sample hash for which the classification is being set or removed. If local, the sample must be present on the appliance. Supported hash types are SHA1, SHA256, SHA512, MD5."
+								}
+							]
+						},
+						"description": "This API allows the user to set the classification of a sample on Spectra Intelligence."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a Cloud Sample Classification",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "classification",
+									"value": "suspicious",
+									"description": "Classification mustbe one of these values: goodware, suspicious, malicious",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "risk_score",
+									"value": "6",
+									"description": "If specified, it must be within range for the specified classification. If not specified, a default value is used:\n\nGoodware: 0\nSuspicious: 6\nMalicious: 10",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_platform",
+									"value": "Win32",
+									"description": "If specified, it must be on the supported list (platforms and subplatforms). If not specified, the default value is Win32.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_type",
+									"value": "Malware",
+									"description": "If specified, it must be on the supported list (malware types). If not specified, the default value is Malware.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "threat_name",
+									"value": "Generic",
+									"description": "If specified, must be an alphanumeric string not longer than 32 characters. If not specified, the default value is Generic.",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/setclassification/ticloud/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								"setclassification",
+								"ticloud",
+								""
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "The sample hash for which the classification is being set or removed. If local, the sample must be present on the appliance. Supported hash types are SHA1, SHA256, SHA512, MD5."
+								}
+							]
+						},
+						"description": "This API allows the user to delete the user classification of a sample on Spectra Intelligence."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Analysis Reports",
+			"item": [
+				{
+					"name": "All Sources PDF Summary Report",
+					"item": [
+						{
+							"name": "Create PDF Report",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/pdf/:hash/create",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"pdf",
+										":hash",
+										"create"
+									],
+									"variable": [
+										{
+											"key": "hash",
+											"value": "{{example_hash_2}}",
+											"description": "Hash of the sample for which the user wants to generate a PDF report. The sample must exist on the appliance prior to requesting a PDF report. Supported hash types: SHA1, SHA256, MD5. The same hash type that is used in the initial request to Endpoint 1 must be used in requests to other endpoints."
+										}
+									]
+								},
+								"description": "Create a PDF analysis report for a sample with a particular hash value. Request to this endpoint will initiate PDF creation. The response will include links to two other PDF endpoints for this particular sample (one to check the status of PDF creation, and the other to download the PDF once it is created). Requests can be sent to the provided links or they can be opened directly in the browser."
+							},
+							"response": []
+						},
+						{
+							"name": "Check PDF Report Creation Status",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/pdf/:hash/status",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"pdf",
+										":hash",
+										"status"
+									],
+									"variable": [
+										{
+											"key": "hash",
+											"value": "{{example_hash_2}}",
+											"description": "Hash of the sample for which the user wants to generate a PDF report. The sample must exist on the appliance prior to requesting a PDF report. Supported hash types: SHA1, SHA256, MD5. The same hash type that is used in the initial request to Endpoint 1 must be used in requests to other endpoints."
+										}
+									]
+								},
+								"description": "Used to check on the status of PDF creation. Do not send requests to this endpoint before sending the initial PDF creation request to create PDF endpoint. The response includes an informative message about the status of the PDF report previously requested via create PDF endpoint."
+							},
+							"response": []
+						},
+						{
+							"name": "Download PDF Report",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/pdf/:hash/download",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"pdf",
+										":hash",
+										"download"
+									],
+									"variable": [
+										{
+											"key": "hash",
+											"value": "{{example_hash_2}}",
+											"description": "Hash of the sample for which the user wants to generate a PDF report. The sample must exist on the appliance prior to requesting a PDF report. Supported hash types: SHA1, SHA256, MD5. The same hash type that is used in the initial request to Endpoint 1 must be used in requests to other endpoints."
+										}
+									]
+								},
+								"description": "Used to download the PDF report after it is created. Do not send the request to this endpoint before the information from the PDF status endpoint indicates the PDF is ready for download. When a request is sent to this endpoint, an option has to be included to save the response as a PDF file."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Dynamic Analysis",
+					"item": [
+						{
+							"name": "Create a Dynamic Analysis report",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/rl_dynamic_analysis/export/summary/:hash/:report_type/create/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"rl_dynamic_analysis",
+										"export",
+										"summary",
+										":hash",
+										":report_type",
+										"create",
+										""
+									],
+									"variable": [
+										{
+											"key": "hash",
+											"value": "b121ebd7a0b4597589e943a610654a8b64109e5b",
+											"description": "SHA1 hash of the file"
+										},
+										{
+											"key": "report_type",
+											"value": "pdf",
+											"description": "html or pdf"
+										}
+									]
+								},
+								"description": "Initiate creation of a report for a sample that has undorgone RL Cloud Sandbox analysis. The response will return two links to other API endpoints where the status of the creation can be queried and where the report can be downloaded once the creation is complete."
+							},
+							"response": []
+						},
+						{
+							"name": "Check Dynamic Analysis Report Status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/rl_dynamic_analysis/export/summary/:hash/:report_type/status/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"rl_dynamic_analysis",
+										"export",
+										"summary",
+										":hash",
+										":report_type",
+										"status",
+										""
+									],
+									"variable": [
+										{
+											"key": "hash",
+											"value": "",
+											"description": "SHA1 hash of the file"
+										},
+										{
+											"key": "report_type",
+											"value": "pdf",
+											"description": "html or pdf"
+										}
+									]
+								},
+								"description": "Check report creation status for a sample that has undergone RL Cloud Sandbox analysis. The response will return the status code and a message indicating the current status of the report creation."
+							},
+							"response": []
+						},
+						{
+							"name": "Download Dynamic Analysis Report",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/rl_dynamic_analysis/export/summary/:hash_value/:report_type/download/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"rl_dynamic_analysis",
+										"export",
+										"summary",
+										":hash_value",
+										":report_type",
+										"download",
+										""
+									],
+									"variable": [
+										{
+											"key": "hash_value",
+											"value": "b121ebd7a0b4597589e943a610654a8b64109e5b",
+											"description": "SHA1 Hash of File"
+										},
+										{
+											"key": "report_type",
+											"value": "pdf",
+											"description": "html or pdf"
+										}
+									]
+								},
+								"description": "Download a report for a sample that has undorgone RL Cloud Sandbox analysis. An option has to be included in the request in order to save the report to a file in the format corresponding to the `report_type` parameter."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Static Analysis",
+					"item": [
+						{
+							"name": "Retrieve SpectraCore Analysis Results for a Local Sample",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/v2/samples/:hash_value/ticore/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"v2",
+										"samples",
+										":hash_value",
+										"ticore",
+										""
+									],
+									"query": [
+										{
+											"key": "fields",
+											"value": "",
+											"description": "Comma-separated list of report fields to include in the response. Supported values: sha1, sha256, sha512, md5, imphash, info, application, protection, security, behaviour, certificate, document, mobile, media, web, email, strings, interesting_strings, classification, indicators, tags, attack, story",
+											"disabled": true
+										}
+									],
+									"variable": [
+										{
+											"key": "hash_value",
+											"value": "{{example_hash_2}}",
+											"description": "Hash of the sample for which the analysis report should be returned. The sample must be present on the appliance. Supported hash types are SHA1, SHA256, SHA512, MD5."
+										}
+									]
+								},
+								"description": "Get Spectra Core analysis for given sample hash value."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Retrieve a Summary Analysis Report for Local Samples",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"hash_values\": [\r\n        \"{{example_hash_2}}\"\r\n    ],\r\n    \"fields\": [\r\n        \"id, sha1, sha256, sha512, md5, category, file_type, file_subtype, identification_name, identification_version, file_size, extracted_file_count, local_first_seen, local_last_seen, classification_origin, classification_reason, classification_source, classification, riskscore, classification_result, ticore, tags, summary, ticloud, aliases, networkthreatintelligence, domainthreatintelligence, imphash, discussion, proposed_filename, av_scanners, av_scanners_summary\"\r\n    ],\r\n    \"include_networkthreatintelligence\": \"true\",\r\n    \"skip_reanalysis\": \"true\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v2/list/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v2",
+								"list",
+								""
+							]
+						},
+						"description": "Get a summary of the analysis report for a single sample or for multiple samples. The samples must be present on the Spectra Analyze appliance. Sample hashes must be provided using the hash_values parameter in the request.\n\nIf the optional fields parameter is not included in the request, all available report fields for the requested sample(s) are returned in the response. The fields “ticore”, “ticloud”, “summary” and “aliases” are returned only if they are explicitly specified in the request."
+					},
+					"response": []
+				},
+				{
+					"name": "Retrieve a Detailed Analysis Report for Local Samples",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"hash_values\": [\"{{example_hash_2}}\", \"{{example_hash}}\"],\r\n    \"fields\": [\"rl_auxiliary_analysis, av_scanners, av_scanners_summary, cape, cisco_secure_malware_analytics, cuckoo, discussion, joe, fireeye, rl_cloud_sandbox, sources, sample_summary, ticore, tags, ticloud, id, sha1, sha256, sha512, md5, category, file_type, file_subtype, identification_name, identification_version, file_size, extracted_file_count, local_first_seen, local_last_seen, classification_origin, classification_reason, classification_source, classification, riskscore, classification_result, ticore, tags, summary, discussion, ticloud, aliases, proposed_filename, networkthreatintelligence, domainthreatintelligence, av_scanners, av_scanners_summary\"],\r\n    \"include_networkthreatintelligence\": \"true\",\r\n    \"skip_reanalysis\": \"true\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v2/list/details/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v2",
+								"list",
+								"details",
+								""
+							]
+						},
+						"description": "Retrieve all or selected parts of the analysis report - including static, dynamic, and cloud analysis results - for one or more samples in a single request, instead of having to send requests to multiple endpoints.\n\nSample hashes must be provided using the `hash_values` parameter in the request. The samples must be present on the Spectra Analyze appliance. Response speeds are highly variable based on the information available for each requested file.\n\nThe optional `fields` parameter can be included in the request to specify which parts of the report should be returned in the response. When this parameter is not provided in the request, all available report fields for the requested sample(s) are returned in the response.\n\nIf no data is available for a requested field, it is included in the response as an empty field."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Download Samples",
+			"item": [
+				{
+					"name": "Download Extracted Files to Local Storage",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/unpacked/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								"unpacked",
+								""
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": ""
+								}
+							]
+						},
+						"description": "Download files extracted from the requested sample to the local storage. The files are obtained through the unpacking process during sample analysis with the Spectra Core static analysis engine. The requested sample must be present on the appliance prior to sending a request to this endpoint.\n\nExtracted files are downloaded in a single compressed archive file. If the requested sample doesn’t have any extracted files, the `404 Not Found` response is returned."
+					},
+					"response": []
+				},
+				{
+					"name": "Download Sample to Local Storage",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/download/?fetch",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								"download",
+								""
+							],
+							"query": [
+								{
+									"key": "fetch",
+									"value": null,
+									"description": "If this parameter is provided in the request, samples not available locally will be downloaded from Spectra Intelligence, provided they are available and there’s enough free disk space on the appliance. Once downloaded, samples will be submitted for analysis on the Analyze and downloaded to local storage."
+								}
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "Hash of the sample which the user wants to download from Analyze to their local storage. Only one hash can be submitted in one request. Supported hash types: SHA1, SHA256, SHA512, MD5"
+								}
+							]
+						},
+						"description": "Download a sample from Spectra Analyze to the local storage."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reanalyze Samples",
+			"item": [
+				{
+					"name": "Reanalyze Single Sample With Selected Services",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "analysis",
+									"value": "cloud,core",
+									"description": "Types of analysis that the requested sample should be queued for. At least one value must be provided in the request. If providing multiple values, they should be comma-separated. Supported values: cloud, core, where cloud refers to Spectra Intelligence analysis and requires that the Analyze is connected to Spectra Intelligence, and core refers to Spectra Core static analysis.",
+									"type": "text"
+								},
+								{
+									"key": "rl_cloud_sandbox_platform",
+									"value": "windows10",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/analyze/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								"analyze",
+								""
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "Hash of the sample that should be reanalyzed. Only one hash can be submitted in one request. Supported hash types: SHA1, SHA256, SHA512, MD5"
+								}
+							]
+						},
+						"description": "Schedule a single sample that already exists on the Spectra Analyze (previously uploaded) to be analyzed again.\n\nThe `analysis` parameter is required and supports the following values:\n\n- `cloud` - schedules the sample to be sent to Spectra Intelligence for reanalysis\n    \n- `core` - schedules the sample to be reanalyzed with Spectra Core\n    \n\nAt least one `analysis` value must be specified in the request."
+					},
+					"response": []
+				},
+				{
+					"name": "Reanalyze Multiple Samples With Selected Services",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"hash_value\": [\"{{example_hash_2}}\", \"{{example_hash}}\"],\r\n    \"analysis\": [\"core\",\"cloud\"],\r\n    \"rl_cloud_sandbox_platform\": \"windows10\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v2/analyze_bulk/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v2",
+								"analyze_bulk",
+								""
+							]
+						},
+						"description": "The `analysis` parameter is required. It supports the following values:\n\n- `cloud` - sends the samples to Spectra Intelligence for reanalysis\n    \n- `core` - reanalyzes the samples with Spectra Core. When this option is provided in the request, it also triggers RL Cloud Sandbox analysis processing if any of the supported RL Cloud Sandbox analysis services is connected and configured on the appliance, and if the sample filetype matches the filetypes configured for any of those services. For more information about supported filetypes, see the RL Cloud Sandbox Analysis with Spectra Analyze section in the official documentation.\n    \n\nAt least one `analysis` value must be specified in the request."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Delete Samples",
+			"item": [
+				{
+					"name": "Delete a Sample From Analyze",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/:hash_value/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								":hash_value",
+								""
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "Hash of the sample that should be deleted from the appliance. Only one hash can be submitted in one request. Supported hash types: SHA1, SHA256, SHA512, MD5"
+								}
+							]
+						},
+						"description": "Delete the sample with the requested hash value. All related data, including extracted samples and metadata, will be deleted from the current Spectra Analyze instance.\n\nNote: there are two exceptions when the sample will not be deleted from the Spectra Analyze instance:\n\n1. when the requested hash matches an extracted file rather than an independently uploaded sample\n    \n2. when the requested hash matches an uploaded sample that is currently being processed\n    \n\nIn these cases, the `405 Method Not Allowed` status code is returned in the response for SHA1 hashes. The 404 status code is returned instead of 405 for MD5 and SHA256 hashes."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Multiple Samples From Analyze",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"hash_values\": [\"{{example_hash_2}}\", \"{{example_hash}}\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v2/delete_bulk/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v2",
+								"delete_bulk",
+								""
+							]
+						},
+						"description": "Provide a list of sample hashes to be deleted from the Spectra Analyze appliance. Sample removal is initialized as an asynchronous task. Requested samples, their extracted files, and all their metadata are deleted from the appliance database and from the disk. Samples that cannot be deleted will be skipped.\n\nThe response to the request contains the ID of the removal task. This ID can then be used in a GET request to check the status of the removal task. The status can be checked for up to 36 hours from the moment the task is initialized."
+					},
+					"response": []
+				},
+				{
+					"name": "Check Sample Removal Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v2/delete_bulk/status/?id=",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v2",
+								"delete_bulk",
+								"status",
+								""
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "",
+									"description": "The ID of the sample removal task. Use the id value from the \"Delete Multiple Samples\" response with this parameter."
+								}
+							]
+						},
+						"description": "Checks the status of a deletion task via required `id` parameter. The value of this parameter should match the id value returned in the response to the POST request previously sent to `/api/samples/v2/delete_bulk/`. The sample removal task may not delete all requested samples, even if the request is successful. Likewise, even if the request fails, some hashes may still be deleted from the appliance.\n\nThe response to the request contains information about the status of the sample removal task, expressed as a standard status code and a descriptive message. Additionally, it can contain the details section, listing which hashes from the POST request are currently (not) present on the appliance."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "List",
+			"item": [
+				{
+					"name": "List Containers for Every Requested Hash",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"hash_values\": [\"{{example_hash}}\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/containers/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"containers",
+								""
+							]
+						},
+						"description": "Get a list of all top-level containers from which the requested sample has been extracted during analysis. This is a bulk API, meaning that a single request can be used to simultaneously query containers for multiple file hashes. If a requested hash doesn’t have a container, it will not be included in the response."
+					},
+					"response": []
+				},
+				{
+					"name": "List Files Extracted From a Local Sample",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v2/:hash_value/extracted-files/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v2",
+								":hash_value",
+								"extracted-files",
+								""
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "",
+									"description": "Optional parameter used for pagination. When this parameter is omitted from the request, all available samples are returned at once. This parameter cannot be used without page_size. Use page_size to set how many samples should be on each page, and then specify which page to return with page in the same request.\n\n\nThe count value in the response indicates the total number of samples. Use this number as guidance for pagination. The values of page size and page multiplied must not exceed the count value. For example, if count is 80 and page_size is set to 10, it is not possible to request page=9.",
+									"disabled": true
+								},
+								{
+									"key": "page_size",
+									"value": "",
+									"description": "Optional parameter that controls how many samples to return in the response. It can be used with or without the page parameter. When this parameter is included in the request, the response contains the next field with the link to the next page of results on the Analyze appliance. When this parameter is omitted from the request, all available samples are returned at once.",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "hash_value",
+									"value": "{{example_hash_2}}",
+									"description": "Hash of the sample for which the extracted files should be listed. Only one hash can be submitted in one request. Supported hash types: SHA1, SHA256, SHA512, MD5"
+								}
+							]
+						},
+						"description": "Get a list of all files the Spectra Core engine extracted from the requested sample during static analysis. The requested sample must be present on the appliance prior to sending a request to this endpoint."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sample Tagging",
+			"item": [
+				{
+					"name": "Get Sample Tags",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/tag/:sample_hash/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"tag",
+								":sample_hash",
+								""
+							],
+							"variable": [
+								{
+									"key": "sample_hash",
+									"value": "{{example_hash_2}}",
+									"description": "Hash of the sample for which the user wants to list existing User Tags. The sample must be present on the appliance prior to sending a request. Supported hash types: SHA1, SHA256, MD5"
+								}
+							]
+						},
+						"description": "Lists existing tags for the requested sample, if there are any. The sample hash is a required parameter that must be provided in the request. Supported hash types are SHA1, SHA256, MD5. Only User Tags are returned in the response - if the sample has any System Tags, they will not be included in the response. If the requested sample doesn’t have any User Tags at all, the response contains an empty list."
+					},
+					"response": []
+				},
+				{
+					"name": "Create User Tags for a Sample",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tags\": [\"file_submission_api\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/tag/:sample_hash/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"tag",
+								":sample_hash",
+								""
+							],
+							"variable": [
+								{
+									"key": "sample_hash",
+									"value": "{{example_hash_2}}",
+									"description": "Hash of the sample for which the user wants to list existing User Tags. The sample must be present on the appliance prior to sending a request. Supported hash types: SHA1, SHA256, MD5"
+								}
+							]
+						},
+						"description": "Adds one or more User Tags to the requested sample, regardless of whether the sample already has any tags. The prerequisite is that the sample exists on the Spectra Analyze appliance.\n\nIf the request contains one or more duplicate User Tags (tags that have already been added to the sample), those will be ignored. Such duplicate tags won’t be added to the sample, and won’t be listed in the response. If any of the tags in the request is malformed, the request will fail and no tags will be added to the sample. The response will indicate which tag was malformed by the number of its element in the `tags` array."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User Tags From a Sample",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tags\": [\"file_submission_api\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/tag/:sample_hash/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"tag",
+								":sample_hash",
+								""
+							],
+							"variable": [
+								{
+									"key": "sample_hash",
+									"value": "{{example_hash_2}}",
+									"description": "Hash of the sample from which the user wants to remove one or more User Tags. The sample must be present on the appliance prior to sending a request. Supported hash types: SHA1, SHA256, MD5"
+								}
+							]
+						},
+						"description": "Removes one or more User Tags from the requested sample. The prerequisite is that the sample exists on the Spectra Analyze appliance. The response to a successful request is a list of removed tags. If any of the tags in the request is malformed, the request will fail and no tags will be removed. The response will indicate which tag was malformed by the number of its element in the `tags` array. Tags that don’t exist for the sample are ignored and not included in the response. If the request contains a combination of tags that exist and tags that don’t, only the existing ones will be removed and included in the response.\n\nThe request body should be of `application/json` type and should contain a list of tags to be deleted. A single tag must be between 2 and 40 characters long (including spaces). Supported characters for tags are `[a-z0-9][a-z0-9 /._-]`. Tags are case-sensitive and distinguish spaces from underscores. In other words, `Example` and `example` are two separate tags; `test_tag` and `test tag` are separate tags, too."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "YARA",
+			"item": [
+				{
+					"name": "Retro Hunt",
+					"item": [
+						{
+							"name": "Manage a Local YARA Retro Scan",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "operation",
+											"value": "START",
+											"description": "Name of the operation to perform for YARA Local Retro scan. Supported operations are starting and stopping a Local Retro scan. Accepted values: START, STOP (case-sensitive). Only one value can be submitted at a time.",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{analyze_base_url}}/api/uploads/local-retro-hunt/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"uploads",
+										"local-retro-hunt",
+										""
+									]
+								},
+								"description": "Allows users to initiate the Local Retro scan on the Spectra Analyze appliance, and stop the Local Retro scan that is in progress on the appliance."
+							},
+							"response": []
+						},
+						{
+							"name": "Local YARA Retro Status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/uploads/local-retro-hunt/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"uploads",
+										"local-retro-hunt",
+										""
+									]
+								},
+								"description": "Allows users to check the status of Local Retro on the Spectra Analyze appliance. The response indicates the current state of Local Retro, time and date when the latest Local Retro scan was started and/or stopped, and a list of previous Local Retro scans with the same details. There are no required parameters for this endpoint."
+							},
+							"response": []
+						},
+						{
+							"name": "Manage a Cloud YARA Retro Scan",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "operation",
+											"value": "START",
+											"description": "Name of the operation to perform for YARA Cloud Retro scan. Supported operations are starting and stopping a Cloud Retro scan, and clearing the results of a previous Cloud Retro scan. Accepted values: START, STOP, CLEAR. Only one value can be submitted at a time.",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{analyze_base_url}}/api/yara/ruleset/:ruleset_name/cloud-retro-hunt/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"yara",
+										"ruleset",
+										":ruleset_name",
+										"cloud-retro-hunt",
+										""
+									],
+									"variable": [
+										{
+											"key": "ruleset_name",
+											"value": "",
+											"description": "Name of the YARA ruleset that the Cloud Retro scan should be run on. The ruleset must exist on the appliance, and be enabled and saved in Spectra Intelligence. Ruleset names are case-sensitive."
+										}
+									]
+								},
+								"description": "Allows users to start and stop a Cloud Retro scan for a specified ruleset on the Spectra Analyze appliance, as well as to clear all Cloud Retro results for the ruleset. The ruleset must be enabled and saved in Spectra Intelligence in order to successfully start a Cloud Retro scan."
+							},
+							"response": []
+						},
+						{
+							"name": "Cloud YARA Retro Status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{analyze_base_url}}/api/yara/ruleset/:ruleset_name/cloud-retro-hunt/",
+									"host": [
+										"{{analyze_base_url}}"
+									],
+									"path": [
+										"api",
+										"yara",
+										"ruleset",
+										":ruleset_name",
+										"cloud-retro-hunt",
+										""
+									],
+									"variable": [
+										{
+											"key": "ruleset_name",
+											"value": "",
+											"description": "The ruleset_name is a required parameter. The specified ruleset must be present on the appliance. Ruleset names are case-sensitive."
+										}
+									]
+								},
+								"description": "Allows users to check the status of Cloud Retro for the specified YARA ruleset. The response indicates the current state of Cloud Retro, time and date when the latest Cloud Retro scan was started and/or stopped, and a list of previous Cloud Retro scans with the same details. The specified ruleset must be present on the appliance."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Create or Update a YARA Ruleset",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "",
+									"description": "Name of the ruleset to create or update.",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "",
+									"description": "Content of the YARA ruleset to create or update.",
+									"type": "text"
+								},
+								{
+									"key": "publish",
+									"value": "false",
+									"description": "Determines whether the ruleset should be synchronized to other appliances in the same Detect cluster. Usable only with administrator tokens if Analyze is configured to allow only administrators to synchronize YARA actions. Requires YARA synchronization to be enabled on the Analyze appliance.",
+									"type": "text"
+								},
+								{
+									"key": "Spectra Intelligence",
+									"value": "false",
+									"description": "Determines whether the ruleset should be synchronized with Spectra Intelligence or not. The value can be true or false; default is false. This parameter is equivalent to the Run ruleset continuously in Spectra Intelligence option in the graphical Analyze YARA editor.",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/ruleset/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"ruleset",
+								""
+							]
+						},
+						"description": "Creates a new YARA ruleset if it doesn’t exist. If a ruleset with the specified name already exists, a new revision (update) of the ruleset is created. Spectra Core rulesets cannot be modified with this API. Pass the entire ruleset as form data under `content`. The content type is `application/x-www-form-urlencoded`. Restrictions:\n\n1. YARA ruleset names on Spectra Analyze are case-sensitive and character-limited. When naming rulesets, keep the name between 3 and 48 characters. Generally, the underscore ( _ ) should be used instead of spaces, and any other special characters should be avoided. It is recommended to only use numbers (0-9) and a-z/A-Z letters in YARA ruleset names.\n    \n2. Rulesets larger than 1 MB (1048576 bytes) can be created and used on the appliance, but they cannot be saved and executed in Spectra Intelligence.\n    \n3. YARA rulesets on Spectra Analyze are not applied to files larger than 700 MB."
+					},
+					"response": []
+				},
+				{
+					"name": "Enable a YARA Ruleset",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "",
+									"description": "Name of the ruleset to enable/disable. Ruleset names are case-sensitive.",
+									"type": "text"
+								},
+								{
+									"key": "publish",
+									"value": "false",
+									"description": "Determines whether the ruleset action should be synchronized to other appliances in the same detect_manager cluster. Usable only with administrator tokens if the Analyze is configured to allow only administrators to synchronize YARA actions. Requires YARA synchronization to be enabled on the Analyze appliance, as well as on the connected detect_manager.",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/ruleset/enable/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"ruleset",
+								"enable",
+								""
+							]
+						},
+						"description": "Enables a previously disabled YARA ruleset. Administrators can enable any ruleset on the appliance via this endpoint. Regular Spectra Analyze users can only enable their own rulesets."
+					},
+					"response": []
+				},
+				{
+					"name": "Disable a YARA Ruleset",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "",
+									"description": "Name of the ruleset to enable/disable. Ruleset names are case-sensitive.",
+									"type": "text"
+								},
+								{
+									"key": "publish",
+									"value": "false",
+									"description": "Determines whether the ruleset action should be synchronized to other appliances in the same detect_manager cluster. Usable only with administrator tokens if the Analyze is configured to allow only administrators to synchronize YARA actions. Requires YARA synchronization to be enabled on the Analyze appliance, as well as on the connected detect_manager.",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/ruleset/disable/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"ruleset",
+								"disable",
+								""
+							]
+						},
+						"description": "Disables a previously enabled YARA ruleset. Administrators can disable any ruleset on the appliance via this endpoint. Regular Spectra Analyze users can only disable their own rulesets."
+					},
+					"response": []
+				},
+				{
+					"name": "Retrieve YARA Matches for Specified Rulesets",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/v2/ruleset/matches/?name=",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"v2",
+								"ruleset",
+								"matches",
+								""
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Optional parameter used for pagination. When this parameter is omitted from the request, all available results are returned at once. This parameter cannot be used without page_size. Use page_size to set how many results should be on each page, and then specify which page to return with page in the same request.\n\nThe count value in the response indicates the total number of results. Use this number as guidance for pagination. The values of page size and page multiplied must not exceed the count value. For example, if count is 80 and page_size is set to 10, it is not possible to request page=9.",
+									"disabled": true
+								},
+								{
+									"key": "page_size",
+									"value": "100",
+									"description": "Optional parameter that controls how many results to return per page in the response. This parameter cannot be used without page. When this parameter is omitted from the request, all available results are returned at once.",
+									"disabled": true
+								},
+								{
+									"key": "name",
+									"value": "",
+									"description": "Yara ruleset name"
+								}
+							]
+						},
+						"description": "Retrieve the list of YARA matches (both local and cloud) for requested rulesets. If multiple rulesets are provided in the request, only the samples that match all requested rulesets are listed in the response.\n\nThe cloud field in the response indicates whether the match happened locally (returns “false”) or in Spectra Intelligence (returns “true”). The same sample can return different values for the cloud field, if that sample is found on the Spectra Analyze instance and in Spectra Intelligence. If the requested rulesets don’t have any matches, an empty response is returned.\n\nKnown issue: if the sample is not found locally but only in Spectra Intelligence, the `extracted_file_count` and `sha256` fields contain `null`."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a YARA Ruleset and Its Matches From the Appliance",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "",
+									"description": "Name of the ruleset to delete. Ruleset names are case-sensitive.",
+									"type": "text"
+								},
+								{
+									"key": "publish",
+									"value": "false",
+									"description": "Determines whether the ruleset deletion should be synchronized to other appliances in the same detect_manager cluster, if the Analyze is configured to allow only administrators to synchronize YARA actions. Requires YARA synchronization to be enabled on the Analyze appliance, as well as on the connected detect_manager. Usable only with administrator tokens.",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/ruleset/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"ruleset",
+								""
+							]
+						},
+						"description": "Delete the specified YARA ruleset and its matches from the appliance. Spectra Core rulesets cannot be deleted. Only users with the appropriate user roles can delete rulesets created by other users.\n\nThe request body content should be of `x-www-form-urlencoded` type and should contain a required ruleset `name` field and an optional `publish` field. Ruleset names are case-sensitive. Publish determines whether the ruleset should be synchronized to other appliances in the same Spectra Detect Manager cluster after deletion.\n\nUsable only with administrator tokens if the Spectra Analyze is configured to allow only users with the appropriate user roles to synchronize YARA actions. Requires YARA synchronization to be enabled on the Spectra Analyze appliance.'"
+					},
+					"response": []
+				},
+				{
+					"name": "Retrieve the Contents of a YARA Ruleset",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/ruleset/content/?name=",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"ruleset",
+								"content",
+								""
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "",
+									"description": "Name of the YARA ruleset to retrieve. Ruleset names are case-sensitive."
+								}
+							]
+						},
+						"description": "Retrieve the full contents of the requested ruleset in raw text/plain format. All rulesets can be retrieved, regardless of their current status on the appliance (enabled, disabled…)."
+					},
+					"response": []
+				},
+				{
+					"name": "Retrieve a List of YARA Rulesets on the Appliance",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/v2/rulesets/?type=all&status=active&source=all",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"v2",
+								"rulesets",
+								""
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "all",
+									"description": "Filter YARA rulesets on the appliance by their owner. When this parameter is provided in the request, only the rulesets matching the specified type are returned in the response. Supported values: my (default - currently authenticated user), user, system, all"
+								},
+								{
+									"key": "status",
+									"value": "active",
+									"description": "Filter YARA rulesets on the appliance by their status. When this parameter is provided in the request, only the rulesets matching the specified status are returned in the response. Supported values: all (default), error, active, disabled, pending, invalid, capped"
+								},
+								{
+									"key": "source",
+									"value": "all",
+									"description": "Filter YARA rulesets on the appliance by their source. When this parameter is provided in the request, only the rulesets matching the specified source are returned in the response. Supported values: all (default), local, cloud"
+								},
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Optional parameter used for pagination. When this parameter is omitted from the request, all available results are returned at once. This parameter cannot be used without page_size. Use page_size to set how many results should be on each page, and then specify which page to return with page in the same request.\n\nThe count value in the response indicates the total number of results. Use this number as guidance for pagination. The values of page size and page multiplied must not exceed the count value. For example, if count is 80 and page_size is set to 10, it is not possible to request page=9.",
+									"disabled": true
+								},
+								{
+									"key": "page_size",
+									"value": "100",
+									"description": "Optional parameter that controls how many results to return per page in the response. This parameter cannot be used without page. When this parameter is omitted from the request, all available results are returned at once.",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieve a list of YARA rulesets that are on the Spectra Analyze appliance. The list can be filtered by several criteria (ruleset status, source, and owner) using optional parameters. For every ruleset in the list, the output includes additional information such as: ruleset name, total number of matches, last matched date, and more.\n\nIf the optional `type` parameter is not provided in the request, the response includes only the default ruleset type (“my”, meaning the rulesets owned by the user sending the request). By default, Spectra Core rulesets are not included in the response."
+					},
+					"response": []
+				},
+				{
+					"name": "Get YARA Ruleset Synchronization Time",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/Spectra Intelligence/time/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"Spectra Intelligence",
+								"time",
+								""
+							]
+						},
+						"description": "Provides information about the current synchronization status for Spectra Intelligence-enabled rulesets. There are no required parameters for this endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Set YARA Ruleset Synchronization Time",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "time",
+									"value": "2022-09-20 17:00:00",
+									"description": "Sets the date and time for YARA Spectra Intelligence synchronization. Format should be UTC (YYYY-MM-DD hh:mm:ss) or Unix epoch time as the number of seconds since 1970-01-01",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/yara/Spectra Intelligence/time/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"yara",
+								"Spectra Intelligence",
+								"time",
+								""
+							]
+						},
+						"description": "Allows modifying the Spectra Intelligence synchronization time for Spectra Intelligence-enabled YARA rulesets. The `time` parameter should be passed in the body of the request, and its content type is `application/x-www-form-urlencoded`."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Advanced Search",
+			"item": [
+				{
+					"name": "Search for Samples",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "query",
+									"value": "tag-user:file_submission_api",
+									"description": "String representing the search expression.",
+									"type": "text"
+								},
+								{
+									"key": "Spectra Intelligence",
+									"value": "true",
+									"description": "Show only cloud results in the response. This parameter is false by default. If omitted, the response will show only local results.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Optional: If more than <records_per_page> records match the requested criteria, the response will have a next_page value, which can be used in the request to fetch the next page with up to <records_per_page> results. This is the value defining which page of results to return in the response. Defaults to first page (1) if omitted.",
+									"type": "text"
+								},
+								{
+									"key": "records_per_page",
+									"value": "100",
+									"description": "Optional: Value defining how many results should be returned per page. Defaults to 20 if omitted. Maximum value is 100.",
+									"type": "text"
+								},
+								{
+									"key": "sort",
+									"value": "firstseen",
+									"description": "Optional: String that allows sorting the results by one of the supported fields: sha1, firstseen, threatname, sampletype, filecount, size. The results can be sorted in ascending or descending order by using the asc or desc keywords. By default, the results are sorted by firstseen in descending order (most recent to oldest).",
+									"type": "text"
+								},
+								{
+									"key": "start_search_date",
+									"value": "",
+									"description": "Only required if Spectra Intelligence paremter is set to true. The starting date for the search. This parameter represents the later date, as searches are performed backwards in time.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "end_search_date",
+									"value": "",
+									"description": "Only required if Spectra Intelligence parameter is set to true. The ending date for the search. This parameter represents the earlier date, as searches are performed backwards in time.",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v3/search/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v3",
+								"search",
+								""
+							]
+						},
+						"description": "Search for samples available on the local Spectra Analyze instance and Spectra Intelligence using the Advanced Search capabilities. Users can authenticate with their regular Spectra Analyze tokens.\n\n- All restricted words and characters must be escaped with double quotation marks.\n    \n- All datetime fields are in UTC format: YYYY-MM-DDThh:mm:ssZ.\n    \n- The default and only supported response format is JSON.\n    \n- Requests must contain the HTTP header field with Content-Type: application/json.\n    \n- By default, the API returns 20 samples per page.'"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Total Count of Samples in Spectra Intelligence",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "query",
+									"value": "tag-user:file_submission_api",
+									"description": "String representing the search expression.",
+									"type": "text"
+								},
+								{
+									"key": "Spectra Intelligence",
+									"value": "true",
+									"description": "Show only cloud results in the response. This parameter is false by default. If omitted, the response will show only local results.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Optional: If more than <records_per_page> records match the requested criteria, the response will have a next_page value, which can be used in the request to fetch the next page with up to <records_per_page> results. This is the value defining which page of results to return in the response. Defaults to first page (1) if omitted.",
+									"type": "text"
+								},
+								{
+									"key": "records_per_page",
+									"value": "100",
+									"description": "Optional: Value defining how many results should be returned per page. Defaults to 20 if omitted. Maximum value is 100.",
+									"type": "text"
+								},
+								{
+									"key": "sort",
+									"value": "firstseen",
+									"description": "Optional: String that allows sorting the results by one of the supported fields: sha1, firstseen, threatname, sampletype, filecount, size. The results can be sorted in ascending or descending order by using the asc or desc keywords. By default, the results are sorted by firstseen in descending order (most recent to oldest).",
+									"type": "text"
+								},
+								{
+									"key": "start_search_date",
+									"value": "",
+									"description": "Only required if Spectra Intelligence paremter is set to true. The starting date for the search. This parameter represents the later date, as searches are performed backwards in time.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "end_search_date",
+									"value": "",
+									"description": "Only required if Spectra Intelligence parameter is set to true. The ending date for the search. This parameter represents the earlier date, as searches are performed backwards in time.",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/samples/v3/search/total-count",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"samples",
+								"v3",
+								"search",
+								"total-count"
+							]
+						},
+						"description": "This endpoint returns total counts for samples present in Spectra Intelligence. It always behaves as if the `ticloud` parameter is set to `true`. Total counts for local samples are returned in regular search query responses as the `total_count` field, if `ticloud=false`. It supports single queries and follows the same rules as the search query endpoint. Bulk queries are not supported.\n\nSince the total count query goes backwards in time, it is possible that the total_count query only returns count until some point in time, instead of for the whole given time range. In that case, the `last_search_date` parameter will be returned, which can be used as `end_search_date` in the next query."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Network Threat Intelligence",
+			"item": [
+				{
+					"name": "URL Analysis Information",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token exampletoken"
+							}
+						],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/network-threat-intel/url/?url={{example_url}}",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"network-threat-intel",
+								"url",
+								""
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "{{example_url}}",
+									"description": "Add -insecure before the url if it uses a self signed certificate"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Domain Analysis Information",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token exampletoken"
+							}
+						],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/network-threat-intel/domain/:domain/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"network-threat-intel",
+								"domain",
+								":domain",
+								""
+							],
+							"variable": [
+								{
+									"key": "domain",
+									"value": "microtechnology.hk"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "IP Analysis Information",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token exampletoken"
+							}
+						],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/network-threat-intel/ip/:ip/report/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"network-threat-intel",
+								"ip",
+								":ip",
+								"report",
+								""
+							],
+							"variable": [
+								{
+									"key": "ip",
+									"value": ""
+								}
+							]
+						},
+						"description": "Returns:\n\n- Third-party IP address reputation and categorization.\n    \n- Counters of samples downloaded from the IP address, mapped to their classification status (malicious, suspicious, known, unknown).\n    \n- The most common threats (malware type, family) hosted on the submitted IP address."
+					},
+					"response": []
+				},
+				{
+					"name": "Files Downloaded from IP",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/network-threat-intel/ip/:ip/downloaded_files/?extended=true",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"network-threat-intel",
+								"ip",
+								":ip",
+								"downloaded_files",
+								""
+							],
+							"query": [
+								{
+									"key": "classification",
+									"value": "MALICIOUS",
+									"description": "Include classification of downloaded files. Allowed values: MALICIOUS, SUSPICIOUS, GOODWARE, UNKNOWN.",
+									"disabled": true
+								},
+								{
+									"key": "extended",
+									"value": "true",
+									"description": "Include additional information on downloaded files."
+								},
+								{
+									"key": "page",
+									"value": "",
+									"description": "SHA1 hash of the next page which is returned as the value of \"next_page\".",
+									"disabled": true
+								},
+								{
+									"key": "page_size",
+									"value": "",
+									"description": "Number of records in the response.",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "ip",
+									"value": ""
+								}
+							]
+						},
+						"description": "Provides a list of hashes and classifications for files found on the submitted IP address."
+					},
+					"response": []
+				},
+				{
+					"name": "IP Resolutions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/network-threat-intel/ip/:ip/resolutions/?page&page_size",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"network-threat-intel",
+								"ip",
+								":ip",
+								"resolutions",
+								""
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": null,
+									"description": "SHA1 hash of the next page which is returned as the value of \"next_page\"."
+								},
+								{
+									"key": "page_size",
+									"value": null,
+									"description": "Number of records in the response."
+								}
+							],
+							"variable": [
+								{
+									"key": "ip",
+									"value": ""
+								}
+							]
+						},
+						"description": "Provides a list of IP-to-domain mappings."
+					},
+					"response": []
+				},
+				{
+					"name": "IP URLs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/network-threat-intel/ip/:ip/urls/?page&page_size",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"network-threat-intel",
+								"ip",
+								":ip",
+								"urls",
+								""
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": null,
+									"description": "SHA1 hash of the next page."
+								},
+								{
+									"key": "page_size",
+									"value": null,
+									"description": "Number of records in the response."
+								}
+							],
+							"variable": [
+								{
+									"key": "ip",
+									"value": ""
+								}
+							]
+						},
+						"description": "Returns a list of URLs hosted on the submitted IP address."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Redundant Cluster",
+			"item": [
+				{
+					"name": "Get Primary from Cluster",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/cluster_primary",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"cluster_primary"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Licensing",
+			"item": [
+				{
+					"name": "Get License Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/license/v1/status/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"license",
+								"v1",
+								"status",
+								""
+							]
+						},
+						"description": "Retrieves the status of the license and generates a machine ID if it doesn't already exist. Unlicensed appliances can be licensed by connecting the appliance to Spectra Intelligence using the Save Account Information endpoint, or by sending the Machine ID to ReversingLabs support via email and uploading the license file they provide to the appliance using the Upload License File endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Machine ID",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/license/v1/machine-id/generate",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"license",
+								"v1",
+								"machine-id",
+								"generate"
+							]
+						},
+						"description": "Generates a machine ID for the appliance. This machine ID can be emailed to ReversingLabs support to obtain a valid license file. If the machine ID is regenerated, the appliance has to be licensed again, unless it is licensed using a Spectra Intelligence account."
+					},
+					"response": []
+				},
+				{
+					"name": "Upload License File",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"description": "The generated license file provided by Support@reversinglabs.com",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{analyze_base_url}}/api/license/v1/upload",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"license",
+								"v1",
+								"upload"
+							]
+						},
+						"description": "Uploads a license file provided by ReversingLabs support to the appliance. To obtain a valid license file, send the Machine ID of the appliance to ReversingLabs support via email."
+					},
+					"response": []
+				},
+				{
+					"name": "Configure Spectra Intelligence",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/license/v1/configure/cloud?url=&user=&token=",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"license",
+								"v1",
+								"configure",
+								"cloud"
+							],
+							"query": [
+								{
+									"key": "url",
+									"value": "",
+									"description": "Required: This is the api endpoint that appliances use to communicate with Spectra Intelligence for licensing and Spectra Intelligence api usage"
+								},
+								{
+									"key": "user",
+									"value": "",
+									"description": "Required: The full username for your Spectra Intelligence Analyze account. Should be in the format \"u/company/Analyze\""
+								},
+								{
+									"key": "token",
+									"value": "",
+									"description": "Required: This is the Spectra Intelligence user password"
+								},
+								{
+									"key": "timeout",
+									"value": "",
+									"description": "Optional: Default Spectra Intelligence service connection timeout in seconds (maximum 1000).",
+									"disabled": true
+								},
+								{
+									"key": "proxy_host",
+									"value": "",
+									"description": "Optional: Proxy host name for routing requests from the appliance to Spectra Intelligence (e.g., 192.168.1.15). If configured, this proxy will also be used by the Local URL crawling method and all integrations on the Analyze appliance.",
+									"disabled": true
+								},
+								{
+									"key": "proxy_port",
+									"value": "",
+									"description": "Optional: Proxy port number (e.g., 1080).",
+									"disabled": true
+								},
+								{
+									"key": "proxy_user",
+									"value": "",
+									"description": "Optional: Username for proxy authentication (if proxy is configured).",
+									"disabled": true
+								},
+								{
+									"key": "proxy_password",
+									"value": "",
+									"description": "Optional: Password for proxy authentication (if proxy is configured).",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Configures the Spectra Intelligence account on the appliance. Appliances with a valid Spectra Intelligence account are considered licensed as long as they can reach Spectra Intelligence. If not, the appliance enters a 14-day grace period during which it's still considered licensed."
+					},
+					"response": []
+				},
+				{
+					"name": "Get License Information",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{analyze_base_url}}/api/license/v1/",
+							"host": [
+								"{{analyze_base_url}}"
+							],
+							"path": [
+								"api",
+								"license",
+								"v1",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Obtain a Token Via Authentication API",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "{{analyze_username}}",
+							"description": "Username of an existing, active account on the Analyze instance for which the user wants to obtain an API token.",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "{{analyze_password}}",
+							"description": "Password of an existing, active account on the Analyze instance for which the user wants to obtain an API token.",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{analyze_base_url}}/api-token-auth/",
+					"host": [
+						"{{analyze_base_url}}"
+					],
+					"path": [
+						"api-token-auth",
+						""
+					]
+				},
+				"description": "Spectra Analyze administrators and regular Spectra Analyze users can request a Spectra Analyze API token by sending a request to the Authentication API. Users must submit their Spectra Analyze username and password in a POST request to the Authentication API endpoint on the same Spectra Analyze instance where their user account has been created. An authentication token is not required for requests to this API.\n\nIf the request has succeeded, the Authentication API responds with a status code 200 and the user’s token in the response body. Users should copy and save this token, because it must be used in requests to all other Spectra Analyze APIs. Username and password are required for obtaining an API token. If any or both of those parameters are missing or incorrect in the request, the Authentication API responds with a status code 400 and an error message in the response body."
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "value",
+				"value": "Token {{analyze_token}}",
+				"type": "string"
+			},
+			{
+				"key": "key",
+				"value": "Authorization",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "example_hash_2",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "analyze_scan_url",
+			"value": ""
+		},
+		{
+			"key": "example_hash",
+			"value": ""
+		},
+		{
+			"key": "url_submission_id",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "example_url",
+			"value": ""
+		}
+	]
+}
